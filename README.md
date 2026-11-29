@@ -14,6 +14,8 @@ Garden Creator is a JavaFX desktop application for exploring a practical questio
 
 *The sun setting changes which plants you can place. For full sun in this example, the model found seven candidates, including sweet crab apple and black walnut. Changing just the sunlight to shade produced the three candidates in the planting example: toadshade, Small's ragwort and Virginia strawberry.*
 
+Five of those seven full-sun records actually say `Full` in the CSV. New England aster says `Partrial` and Nuttall's mudflower says `Partia`. The importer assigns full sun to an unrecognized sunlight value, which explains why those two appear in this search. [Sunlight conversion](src/main/java/Model.java)
+
 ## Drawing the bed and setting its scale
 
 On **Draw**, drag across the green canvas to trace the shape of the bed. **Set Scale** asks how many feet the long side of the blue reference rectangle represents. Its short side represents one fifth of that distance. The example below uses six feet, making the short side 1.2 feet. The same scale determines the size of the plant circles in the layout. The application takes you back to the drawing screen if you try to plant before entering a positive scale.
@@ -47,6 +49,8 @@ Right-click a placed plant and confirm **Compost** to remove it and reverse its 
 *The same two-plant garden produced two gallery entries. Here the pointer is over the Serpentine Webworm.*
 
 The gallery and **Butterfly Total** answer different questions. The total adds the numeric host count printed in each plant's catalog row. For toadshade and Small's ragwort that is 2 + 1. The gallery instead looks up named associations in the wildlife list and shows each matching name once. The current importer keeps only the first named association from each plant's row, even when the row lists more. That explains how this bed can show a total of three and photos of two species. These are catalog associations, not observations of wildlife visiting the bed. [Catalog importer](src/main/java/Model.java) · [Gallery](src/main/java/LepScreen.java)
+
+Repeated plantings reveal another difference. Two specimens of the same plant each add to the cost and running counts, but the gallery keeps one entry for their shared host plant. Composting either specimen removes that entry. Its moth can therefore disappear from the gallery while the second specimen is still visible in the bed. [Plant removal and species tracking](src/main/java/Garden.java)
 
 ## What you can save or revisit
 
